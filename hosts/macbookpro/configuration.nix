@@ -25,20 +25,6 @@ args@{
     homeManager = import ./home.nix (args // { userName = vars.adminUser; });
   };
 
-  nixpkgs.overlays = [
-    (final: prev: {
-      m1n1 = prev.m1n1.overrideAttrs {
-        version = "2.0.0-unstable-2026-11-16";
-        src = prev.fetchFromGitHub {
-          owner = "AsahiLinux";
-          repo = "m1n1";
-          rev = "0e61e2bea91d99e18901d6ea01c21c92ae20c724";
-          hash = "sha256-jJZKL/MbG8AL7RQhz/maYWyiiflq5W1plOQ74VUUyNs=";
-        };
-      };
-    })
-  ];
-
   # Allow unfree licences for some packages
   nixpkgs.config.allowUnfreePredicate =
     pkg:

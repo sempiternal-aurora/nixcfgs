@@ -61,8 +61,8 @@ in
       powercheck = true;
       fx = true;
     };
-    zoom.enable = true;
-    teams.enable = true;
+    zoom.enable = false;
+    teams.enable = false;
     _1password = {
       enable = true;
       kwallet.enable = true;
@@ -77,18 +77,12 @@ in
       latex = true;
       xdg-mime = true;
     };
-    emacs.enable = true;
-    isabelle = {
-      enable = true;
-      enableNeovimIntegration = true;
-    };
-    jetbrains = {
-      enable = true;
-      intellij = true;
-    };
-    discord.enable = true;
+    emacs.enable = false;
+    isabelle.enable = false;
+    jetbrains.enable = false;
+    discord.enable = false;
     calibre.enable = true;
-    digital.enable = true;
+    digital.enable = false;
     mathematica.enable = true;
     firefox.enable = true;
   };

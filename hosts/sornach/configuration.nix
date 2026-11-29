@@ -127,10 +127,7 @@ args@{
       enable = true;
       caps2esc = true;
     };
-    media = {
-      enable = true;
-      qbittorrent = false;
-    };
+    media.enable = false;
     greetd = {
       enable = false;
       command = "${pkgs.greetd.tuigreet}/bin/tuigreet --cmd \"systemd-cat --identifier=sway sway\"";
@@ -141,10 +138,10 @@ args@{
       fx = true;
     };
     audio.enable = true;
-    steam.enable = true;
-    lutris.enable = true;
-    itch.enable = true;
-    prism.enable = true;
+    steam.enable = false;
+    lutris.enable = false;
+    itch.enable = false;
+    prism.enable = false;
     networking = {
       enable = true;
       tailscale.enable = true;

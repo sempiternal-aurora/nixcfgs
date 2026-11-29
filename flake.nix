@@ -189,6 +189,19 @@
 
       overlays.default = import ./pkgs/overlay.nix;
 
+      hydraJobs = nixpkgs.lib.genAttrs [ "x86_64-linux" ] (
+        system:
+        let
+          pkgs = import nixpkgs {
+            inherit system;
+            overlays = [ self.outputs.overlays.default ];
+          };
+        in
+        {
+          inherit (pkgs) petro_bot;
+        }
+      );
+
       packages = nixpkgs.lib.genAttrs [ "aarch64-linux" "x86_64-linux" "aarch64-darwin" ] (
         system:
         let

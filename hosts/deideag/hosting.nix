@@ -5,10 +5,7 @@
   ...
 }:
 {
-
-  options = {
-  };
-
+  options = { };
   config = {
     services.caddy = {
       enable = true;

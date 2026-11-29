@@ -16,6 +16,7 @@ args@{
     # > sudo nixos-generate-config
     # and copying the result from /etc/nixos
     ./hardware-configuration.nix
+    ./hosting.nix
     ../../modules/nixos
     inputs.home-manager.nixosModules.default
   ];

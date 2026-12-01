@@ -22,7 +22,16 @@ in
         systemd-boot.enable = true;
         efi.canTouchEfiVariables = false;
       };
-      kernelPackages = lib.mkForce (pkgs.linux-asahi);
+      kernelPatches = [
+        {
+          name = "M3/M4 PMU Support";
+          patch = ./more_pmu_support.patch;
+          structurdedExtraConfig = with lib.kernel; {
+            # Can not be built as a module, defaults to no
+            APPLE_M1_CPU_PMU = yes;
+          };
+        }
+      ];
     };
 
     hardware.asahi = {

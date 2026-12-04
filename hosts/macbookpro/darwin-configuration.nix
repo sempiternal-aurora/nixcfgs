@@ -44,7 +44,7 @@ args@{
     discord.enable = false;
     element.enable = false;
     zoom.enable = false;
-    ghostty.enable = true;
+    ghostty.enable = false;
     teams.enable = false;
   };
 

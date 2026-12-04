@@ -6,6 +6,7 @@
   ...
 }:
 let
+  inherit (pkgs.stdenv.hostPlatform) isLinux isDarwin;
   modifier = "Mod4";
   cfg = config.mine.sway;
   screenshotDir = "~/Pictures/Screenshots";
@@ -90,6 +91,7 @@ in
     mine.zoom.enable = lib.mkEnableOption "enable zoom module";
     mine.teams.enable = lib.mkEnableOption "enable teams module";
     mine.discord.enable = lib.mkEnableOption "enable discord module";
+    mine.element.enable = lib.mkEnableOption "enable element module";
     mine.ghostty = {
       enable = lib.mkEnableOption "enable ghostty configuration";
       package = lib.mkPackageOption pkgs "ghostty" { };
@@ -114,7 +116,10 @@ in
         pkgs.waypipe
       ]
       ++ lib.lists.optional config.mine.discord.enable pkgs.discord
-      ++ lib.lists.optional config.mine.teams.enable pkgs.teams-for-linux
+      ++ lib.lists.optional config.mine.element.enable pkgs.element-desktop
+      ++ lib.lists.optional config.mine.teams.enable (
+        if isDarwin then pkgs.teams else pkgs.teams-for-linux
+      )
       ++ lib.lists.optional config.mine.zoom.enable pkgs.zoom-us;
 
     services.playerctld.enable = cfg.enable;

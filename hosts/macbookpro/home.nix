@@ -64,8 +64,8 @@ in
         opacity = 1;
       };
     };
-    zoom.enable = false;
-    teams.enable = isLinux;
+    zoom.enable = isDarwin;
+    teams.enable = true;
     _1password = {
       enable = true;
       kwallet.enable = isLinux;
@@ -84,6 +84,7 @@ in
     discord.enable = isDarwin;
     calibre.enable = isLinux;
     digital.enable = isLinux;
+    element.enable = true;
     firefox.enable = true;
     ghostty = {
       enable = true;
@@ -102,6 +103,7 @@ in
       "clion"
       "mathematica"
       "zoom"
+      "teams"
     ];
 
   # Home Manager can also manage your environment variables through

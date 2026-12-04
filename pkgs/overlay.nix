@@ -1,5 +1,6 @@
 final: prev: {
   afp = final.callPackage ./afp/package.nix { };
   apmc = final.callPackage ./apmc/package.nix { };
+  macvdmtool = final.callPackage ./macvdmtool/package.nix { };
   petro_bot = final.callPackage ./petro_bot/package.nix { };
 }

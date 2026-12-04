@@ -215,6 +215,7 @@
             petro_bot
             afp
             apmc
+            macvdmtool
             ;
         }
       );

@@ -35,6 +35,7 @@ args@{
     yazi.enable = true;
     discord.enable = true;
     element.enable = true;
+    tailscale.enable = true;
     _1password.enable = true;
     zoom.enable = true;
     ghostty.enable = true;

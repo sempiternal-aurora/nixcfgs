@@ -46,6 +46,7 @@ args@{
     zoom.enable = false;
     ghostty.enable = false;
     teams.enable = false;
+    tailscale.enable = true;
   };
 
   admin-user = {

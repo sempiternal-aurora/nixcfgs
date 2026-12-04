@@ -15,6 +15,7 @@
     mine.ghostty.enable = lib.mkEnableOption "terminal emulator";
     mine.isabelle.enable = lib.mkEnableOption "proof system";
     mine.teams.enable = lib.mkEnableOption "enable teams module";
+    mine.tailscale.enable = lib.mkEnableOption "enable tailscale module";
   };
   config = {
     nix.settings.experimental-features = [
@@ -64,6 +65,8 @@
     programs._1password.enable = config.mine._1password.enable;
 
     security.pam.services.sudo_local.touchIdAuth = true;
+
+    services.tailscale.enable = config.mine.tailscale.enable;
 
     # Prevents slow shell startup, we already compinit per-user,
     # don't need to do it at the system level too.

@@ -1,6 +1,15 @@
 {
   description = "Nixos config flake";
 
+  nixConfig = {
+    extra-substituters = [
+      "https://sempiternal-aurora.cachix.org"
+    ];
+    extra-trusted-public-keys = [
+      "sempiternal-aurora.cachix.org-1:ThZCUEc0tWvZhUKzxTpH+Y3ZZqeDy41iN7OLGt1NgDQ="
+    ];
+  };
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     aurora-nixpkgs.url = "github:sempiternal-aurora/nixpkgs/stm32cubeide";

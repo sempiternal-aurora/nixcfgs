@@ -198,7 +198,7 @@
 
       overlays.default = import ./pkgs/overlay.nix;
 
-      hydraJobs = nixpkgs.lib.genAttrs [ "x86_64-linux" ] (
+      hydraJobs = nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ] (
         system:
         let
           pkgs = import nixpkgs {
@@ -207,7 +207,7 @@
           };
         in
         {
-          inherit (pkgs) petro_bot;
+          inherit (pkgs) petro_bot wlroots_0_20;
         }
       );
 
@@ -225,6 +225,7 @@
             afp
             apmc
             macvdmtool
+            wlroots_0_20
             ;
         }
       );

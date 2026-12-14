@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  vars,
   ...
 }:
 {
@@ -118,20 +119,7 @@
         StateDirectoryMode = "0700";
       };
 
-      environment = import (
-        pkgs.requireFile {
-          name = "petro-bot-env.nix";
-          hashMode = "flat";
-          hash = "sha256-/Ryz849ykpH7oegJ2hsU2LqW20wu37HUEoDN1H6IsiY=";
-          message = ''
-            Add the file to the store:
-            $ nix store add --mode flat petro-bot-env.nix
-            Get the hash:
-            $ nix hash file --type sha256 petro-bot-env.nix
-          '';
-          meta.license = lib.licenses.free;
-        }
-      );
+      environment = vars.petroBotEnv;
     };
 
     environment.systemPackages = [

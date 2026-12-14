@@ -18,6 +18,21 @@ args@{
     inputs.home-manager.nixosModules.default
   ];
 
+  _module.args.vars = import (
+    pkgs.requireFile {
+      name = "deideag-vars.nix";
+      hashMode = "flat";
+      hash = "sha256-K1tSPWu0ZyEmUOsxhzzk14fnEIOUOGF5/I/JdxPKc+o=";
+      message = ''
+        Add the file to the store:
+        $ nix store add --mode flat deideag-vars.nix
+        Get the hash:
+        $ nix hash file --type sha256 deideag-vars.nix
+      '';
+      meta.license = lib.licenses.free;
+    }
+  );
+
   # Use the systemd-boot EFI boot loader.
   boot = {
     loader = {
@@ -41,20 +56,7 @@ args@{
     enable = true;
     userName = vars.localUser;
     homeManager = import ./home.nix (args // { userName = vars.localUser; });
-    sshKeys = import (
-      pkgs.requireFile {
-        name = "myria-ssh-keys.nix";
-        hashMode = "flat";
-        hash = "sha256-JC9m9gZ/ZMlqw/aeVlNk6LmFkXPvKfRnIzTf2Ul2KUM=";
-        message = ''
-          Add the file to the store:
-          $ nix store add --mode flat myria-ssh-keys.nix
-          Get the hash:
-          $ nix hash file --type sha256 myria-ssh-keys.nix
-        '';
-        meta.license = lib.licenses.free;
-      }
-    );
+    sshKeys = vars.localUserSSHKeys;
   };
 
   # Enable passwordless sudo.

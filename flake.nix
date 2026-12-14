@@ -119,14 +119,7 @@
 
         deideag = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-            vars = {
-              adminUser = "nyla";
-              localUser = "myria";
-              configuration = "deideag";
-            };
-          };
+          specialArgs = { inherit inputs; };
           modules = [
             ./hosts/deideag/configuration.nix
             { nixpkgs.overlays = [ self.outputs.overlays.default ]; }

@@ -180,14 +180,7 @@
 
         sornach = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs = {
-            inherit inputs;
-            vars = {
-              adminUser = "aurora";
-              localUser = "myria";
-              configuration = "sornach";
-            };
-          };
+          specialArgs = { inherit inputs; };
           modules = [
             ./hosts/sornach/configuration.nix
             inputs.nixos-hardware.nixosModules.framework-13-7040-amd

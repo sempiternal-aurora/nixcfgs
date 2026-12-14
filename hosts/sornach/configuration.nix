@@ -21,6 +21,21 @@ args@{
     inputs.home-manager.nixosModules.default
   ];
 
+  _module.args.vars = import (
+    pkgs.requireFile {
+      name = "sornach-vars.nix";
+      hashMode = "flat";
+      hash = "sha256-Io/z8x5obrZnD8XpreH/6SdaQMC0TaiuqcX+ctIiN9k=";
+      message = ''
+        Add the file to the store:
+        $ nix store add --mode flat sornach-vars.nix
+        Get the hash:
+        $ nix hash file --type sha256 sornach-vars.nix
+      '';
+      meta.license = lib.licenses.free;
+    }
+  );
+
   nixpkgs = {
     overlays = [
       inputs.nix-cachyos-kernel.overlays.default
@@ -92,20 +107,7 @@ args@{
     enable = true;
     userName = vars.localUser;
     homeManager = import ./home.nix (args // { userName = vars.localUser; });
-    sshKeys = import (
-      pkgs.requireFile {
-        name = "myria-ssh-keys.nix";
-        hashMode = "flat";
-        hash = "sha256-o30OEAQRU1Okt0IPAs5ebpOOi/32g1S5ZzBInmwvtKU=";
-        message = ''
-          Add the file to the store:
-          $ nix store add --mode flat myria-ssh-keys.nix
-          Get the hash:
-          $ nix hash file --type sha256 myria-ssh-keys.nix
-        '';
-        meta.license = lib.licenses.free;
-      }
-    );
+    sshKeys = vars.localUserSSHKeys;
   };
 
   hardware.framework = {

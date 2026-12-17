@@ -193,7 +193,7 @@
           };
         in
         {
-          inherit (pkgs) petro_bot wlroots_0_20;
+          inherit (pkgs) petro_bot;
         }
       );
 
@@ -211,7 +211,6 @@
             afp
             apmc
             macvdmtool
-            wlroots_0_20
             ;
         }
       );

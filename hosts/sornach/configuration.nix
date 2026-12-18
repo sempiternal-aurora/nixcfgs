@@ -36,55 +36,27 @@ args@{
     }
   );
 
-  nixpkgs = {
-    overlays = [
-      inputs.nix-cachyos-kernel.overlays.default
+  # Allow unfree licences for some packages
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
+    builtins.elem (lib.getName pkg) [
+      "discord"
+      "1password-gui"
+      "1password-cli"
+      "1password"
+      "intellij-idea"
+      "steam"
+      "steam-original"
+      "steam-unwrapped"
+      "steam-run"
+      "zoom"
+      "nordvpn"
+      "stm32cubeide"
+      "stm32cubemx"
     ];
-
-    # Allow unfree licences for some packages
-    config.allowUnfreePredicate =
-      pkg:
-      builtins.elem (lib.getName pkg) [
-        "discord"
-        "1password-gui"
-        "1password-cli"
-        "1password"
-        "intellij-idea"
-        "steam"
-        "steam-original"
-        "steam-unwrapped"
-        "steam-run"
-        "zoom"
-        "nordvpn"
-        "stm32cubeide"
-        "stm32cubemx"
-      ];
-  };
 
   # Use the latest linux kernel
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  # boot.kernelPackages =
-  #   let
-  #     mkCachyKernel = inputs.nix-cachyos-kernel.mkCachyKernel {
-  #       inherit pkgs;
-  #       buildLinux = pkgs.buildLinux;
-  #     };
-  #     version = pkgs.cachyosKernels.linux-cachyos-rc.version;
-  #     src = pkgs.cachyosKernels.linux-cachyos-rc.src.src;
-  #     kernel =
-  #       (mkCachyKernel {
-  #         pname = "linux-cachyos-latest-lto-zen4";
-  #         inherit version src;
-  #         configVariant = "linux-cachyos";
-  #         processorOpt = "zen4";
-  #         lto = "full";
-  #       }).overrideAttrs
-  #         {
-  #           env.NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING = true;
-  #         };
-  #     helpers = pkgs.callPackage "${inputs.nix-cachyos-kernel.outPath}/helpers.nix" { };
-  #   in
-  #   helpers.kernelModuleLLVMOverride (pkgs.linuxKernel.packagesFor kernel);
 
   # Use the systemd-boot EFI boot loader.
   boot = {
@@ -114,16 +86,6 @@ args@{
     enableKmod = true;
     laptop13.audioEnhancement.enable = true;
   };
-
-  # nordvpn config
-  # chaotic.nordvpn.enable = true;
-  # users.users."${vars.adminUser}".extraGroups = [ "nordvpn" ];
-  # users.users."${vars.localUser}".extraGroups = [ "nordvpn" ];
-  # networking.firewall = {
-  #   # checkReversePath = false;
-  #   allowedUDPPorts = [ 1194 ];
-  #   allowedTCPPorts = [ 443 ];
-  # };
 
   mine = {
     keyboard = {
@@ -187,11 +149,11 @@ args@{
     priority = 2;
   };
   swapDevices = [
-    # {
-    #   device = "/var/lib/swapfile";
-    #   size = 16 * 1024;
-    #   priority = 1;
-    # }
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024;
+      priority = 1;
+    }
   ];
 
   nix = {

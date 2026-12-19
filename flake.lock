@@ -75,11 +75,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797446580,
-        "narHash": "sha256-Pz2dKy4ERbrb0IxmSVVCyXsZ8WjtKsa7AIBS4/1kyFw=",
+        "lastModified": 1797605011,
+        "narHash": "sha256-kczjWamS3NsvUA/YuhAIWmj9hNr4I4VxUn/kkfPsweI=",
         "owner": "nix-community",
         "repo": "emacs-overlay",
-        "rev": "c59e5afa3c1feabf0aacd7d9817503c1c38a6bb8",
+        "rev": "e7d77cdefef2e72634d2ac10333d4d4b6bd5c6ea",
         "type": "github"
       },
       "original": {
@@ -144,11 +144,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797414674,
-        "narHash": "sha256-thQ5ByiHf5zinfMJowaRq2KdJ9BIi/bqYUQ6l2/ZwkY=",
+        "lastModified": 1797631142,
+        "narHash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e101d9a9c6366e12006d2e540d8491b6396fe568",
+        "rev": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
         "type": "github"
       },
       "original": {
@@ -166,11 +166,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797543684,
-        "narHash": "sha256-713xF54WH/3tfh1OZNmFGyZpcFp6gCp2POXXNAsOvyo=",
+        "lastModified": 1797629261,
+        "narHash": "sha256-nkK7C3q/sobXGHkqxXOHxdOxSFHlIlihbC1OWzNNaIs=",
         "owner": "xddxdd",
         "repo": "nix-cachyos-kernel",
-        "rev": "a726b8df98985e8b8c4f6a5e962d290e7b4504f2",
+        "rev": "cd6730c07eab26c13c4f62755ed25b9c66263085",
         "type": "github"
       },
       "original": {
@@ -210,11 +210,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797447569,
-        "narHash": "sha256-kFkUa60R+cra9os8RwZ9Ng1fRrruw10MBkk60qhsS+A=",
+        "lastModified": 1797669284,
+        "narHash": "sha256-lKKvaSJBNmVtSEUT5cJGzBcXcyYx2gjkdG/ZKjf9SD4=",
         "owner": "marienz",
         "repo": "nix-doom-emacs-unstraightened",
-        "rev": "22f55347368e015fad2803ac2c0fe818bc34d256",
+        "rev": "20105f7a411e4d541b2dc5f9c546282cd6903f42",
         "type": "github"
       },
       "original": {
@@ -251,11 +251,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797469348,
-        "narHash": "sha256-ihUNUMdvY5dJ4Uxsfh2zP9wkGSug482XQtSwgfdrcIQ=",
+        "lastModified": 1797643424,
+        "narHash": "sha256-IfYThnWHrUjhhUSeAB0E6gYmm1BMqRoqgJY3b6Q1/RQ=",
         "owner": "sempiternal-aurora",
         "repo": "nixos-apple-silicon",
-        "rev": "0be845f37e0cb663114cb86e5b28c797e178145e",
+        "rev": "9965a6de9ef6efc2e6aba4c55c127bdad3484aa3",
         "type": "github"
       },
       "original": {

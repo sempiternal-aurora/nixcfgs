@@ -65,6 +65,7 @@ in
       };
     };
     zoom.enable = isDarwin;
+    zathura.enable = true;
     teams.enable = true;
     _1password = {
       enable = true;

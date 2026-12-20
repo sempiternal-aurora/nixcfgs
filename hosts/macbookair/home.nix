@@ -66,6 +66,7 @@ in
       };
     };
     zoom.enable = false;
+    zathura.enable = true;
     teams.enable = isLinux;
     _1password = {
       enable = true;

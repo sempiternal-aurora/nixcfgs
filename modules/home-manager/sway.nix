@@ -92,10 +92,10 @@ in
     mine.teams.enable = lib.mkEnableOption "enable teams module";
     mine.discord.enable = lib.mkEnableOption "enable discord module";
     mine.element.enable = lib.mkEnableOption "enable element module";
+    mine.zathura.enable = lib.mkEnableOption "enable zathura module";
     mine.ghostty = {
       enable = lib.mkEnableOption "enable ghostty configuration";
       package = lib.mkPackageOption pkgs "ghostty" { };
-
     };
   };
 
@@ -264,7 +264,7 @@ in
     };
 
     programs.zathura = {
-      enable = true;
+      inherit (config.mine.zathura) enable;
       options = {
         selection-clipboard = "clipboard";
       };
@@ -459,7 +459,8 @@ in
       };
       systemd.enable = true;
     };
-    home.sessionVariables = {
+
+    home.sessionVariables = lib.mkIf cfg.enable {
       MOX_ENABLE_WAYLAND = "1";
       SDL_VIDEODRIVER = "wayland";
       QT_QPA_PLATFORM = "wayland-egl";

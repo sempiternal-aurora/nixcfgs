@@ -37,12 +37,7 @@
     services.usbmuxd.enable = config.mine.usbhotspot.enable;
     services.udisks2.enable = config.mine.udisks2.enable;
 
-    security.polkit.enable = true;
-    security.pam.services.swaylock = { };
-
     hardware.brillo.enable = config.mine.brillo.enable;
-
-    programs.dconf.enable = true;
 
     # List packages installed in system profile. To search, run:
     # $ nix search wget
@@ -72,15 +67,5 @@
         XDG_STATE_HOME = "$HOME/.local/state";
       };
     };
-
-    # environment.etc = {
-    #   "1password/custom_allowed_browsers" = {
-    #     text = ''
-    #       zen-bin
-    #       zen
-    #     '';
-    #     mode = "0755";
-    #   };
-    # };
   };
 }

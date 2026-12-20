@@ -24,6 +24,11 @@ in
       wlr.enable = true;
     };
 
+    security.polkit.enable = true;
+    security.pam.services.swaylock = { };
+
+    programs.dconf.enable = true;
+
     programs.sway = {
       enable = true;
       package = sway;

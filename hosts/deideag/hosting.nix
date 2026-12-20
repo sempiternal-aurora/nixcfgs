@@ -77,27 +77,27 @@
       };
     };
 
-    services.mysql = {
-      enable = true;
-      package = pkgs.mariadb;
-      initialDatabases = [
-        {
-          name = "holonet";
-          schema = ./holonet.sql;
-        }
-      ];
-      ensureDatabases = [
-        "holonet"
-      ];
-      ensureUsers = [
-        {
-          name = "php";
-          ensurePermissions = {
-            "holonet.*" = "INSERT, SELECT, UPDATE";
-          };
-        }
-      ];
-    };
+    # services.mysql = {
+    #   enable = true;
+    #   package = pkgs.mariadb;
+    #   initialDatabases = [
+    #     {
+    #       name = "holonet";
+    #       schema = ./holonet.sql;
+    #     }
+    #   ];
+    #   ensureDatabases = [
+    #     "holonet"
+    #   ];
+    #   ensureUsers = [
+    #     {
+    #       name = "php";
+    #       ensurePermissions = {
+    #         "holonet.*" = "INSERT, SELECT, UPDATE";
+    #       };
+    #     }
+    #   ];
+    # };
 
     systemd.services.petro_bot = {
       description = "petro_bot";
@@ -150,15 +150,15 @@
     users = {
       groups = {
         "petro-bot" = { };
-        "www-data" = { };
+        # "www-data" = { };
       };
 
       users = {
-        php = {
-          isSystemUser = true;
-          createHome = false;
-          group = "www-data";
-        };
+        # php = {
+        #   isSystemUser = true;
+        #   createHome = false;
+        #   group = "www-data";
+        # };
         "petro-bot" = {
           isSystemUser = true;
           group = "petro-bot";

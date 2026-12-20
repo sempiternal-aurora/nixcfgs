@@ -61,6 +61,7 @@ in
       terminal.executable = lib.mkIf isLinux (lib.getExe pkgs.ghostty);
     };
     zoom.enable = false;
+    zathura.enable = true;
     teams.enable = false;
     _1password = {
       enable = true;

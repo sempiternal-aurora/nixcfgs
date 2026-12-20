@@ -74,21 +74,6 @@ args@{
 
   services.getty.autologinUser = null;
 
-  # Allow unfree licences for some packages
-  nixpkgs.config.allowUnfreePredicate =
-    pkg:
-    builtins.elem (lib.getName pkg) [
-      "discord"
-      "1password-gui"
-      "1password-cli"
-      "1password"
-      "steam"
-      "steam-original"
-      "steam-unwrapped"
-      "steam-run"
-      "zoom"
-    ];
-
   mine = {
     keyboard.enable = false;
     media.enable = false;
@@ -122,10 +107,6 @@ args@{
         vars.adminUser
       ];
     };
-    extraOptions = ''
-      keep-outputs = true
-      keep-derivations = true
-    '';
   };
 
   # Some programs need SUID wrappers, can be configured further or are

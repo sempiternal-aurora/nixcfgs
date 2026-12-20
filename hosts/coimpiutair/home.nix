@@ -62,6 +62,7 @@ in
       fx = true;
     };
     zoom.enable = true;
+    zathura.enable = true;
     teams.enable = true;
     _1password = {
       enable = true;

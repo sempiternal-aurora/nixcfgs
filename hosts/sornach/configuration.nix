@@ -25,7 +25,7 @@ args@{
     pkgs.requireFile {
       name = "sornach-vars.nix";
       hashMode = "flat";
-      hash = "sha256-Io/z8x5obrZnD8XpreH/6SdaQMC0TaiuqcX+ctIiN9k=";
+      hash = "sha256-+VPhObyY+51kp5v+/251ZrAw9JK6YanOia453k7ErIs=";
       message = ''
         Add the file to the store:
         $ nix store add --mode flat sornach-vars.nix

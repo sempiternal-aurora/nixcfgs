@@ -28,12 +28,77 @@
         #   '';
         # };
 
+        "cache.myria.dev" = {
+          extraConfig = ''
+            @write not method GET HEAD
+            respond @write 405
+
+            reverse_proxy 127.0.0.1:8081
+          '';
+        };
+
         "irc.myria.dev" = {
           extraConfig = ''
             reverse_proxy 127.0.0.1:7797
           '';
         };
       };
+    };
+
+    services.nginx = {
+      enable = true;
+      group = "www-data";
+      recommendedProxySettings = true;
+      proxyCachePath."nix" = {
+        enable = true;
+        keysZoneName = "nix";
+        maxSize = "10g";
+        inactive = "365d";
+      };
+
+      virtualHosts."cache.myria.dev" = {
+        listen = [
+          {
+            addr = "127.0.0.1";
+            port = 8081;
+          }
+        ];
+        extraConfig = ''
+          if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+          proxy_cache nix;
+          proxy_cache_lock on;
+          proxy_cache_lock_timeout 60s;
+          proxy_cache_use_stale error timeout updating http_502 http_503 http_504;
+        '';
+
+        locations."= /nix-cache-info" = {
+          proxyPass = "http://10.100.0.2:8080";
+          extraConfig = ''
+            proxy_cache_valid 200 1d;
+          '';
+        };
+
+        locations."~ \\.narinfo$" = {
+          proxyPass = "http://10.100.0.2:8080";
+          extraConfig = ''
+            proxy_cache_valid 200 1h;
+            proxy_cache_valid 404 1m;
+          '';
+        };
+
+        locations."/nar/" = {
+          proxyPass = "http://10.100.0.2:8080";
+          extraConfig = "proxy_cache_valid 200 365d;";
+        };
+
+        locations."/".return = "404";
+      };
+    };
+
+    networking.wireguard.interfaces.wg0 = {
+      inherit (vars.wireguard) ips peers;
+      listenPort = 51820;
+      privateKeyFile = "/var/lib/wireguard/private.key";
     };
 
     services.soju = {
@@ -150,7 +215,7 @@
     users = {
       groups = {
         "petro-bot" = { };
-        # "www-data" = { };
+        "www-data" = { };
       };
 
       users = {
@@ -170,6 +235,10 @@
       80
       443
       6697
+    ];
+
+    networking.firewall.allowedUDPPorts = [
+      51820
     ];
   };
 }

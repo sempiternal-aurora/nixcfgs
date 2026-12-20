@@ -22,7 +22,7 @@ args@{
     pkgs.requireFile {
       name = "deideag-vars.nix";
       hashMode = "flat";
-      hash = "sha256-NbxSASPvYsjwfhwF5q0Jf7o55tQAt7bW9XgZdwKZjKw=";
+      hash = "sha256-+nPoziB+X/rQTGTAcSjYg2USuyTiJ2Mt8Rq9aFAtHt4=";
       message = ''
         Add the file to the store:
         $ nix store add --mode flat deideag-vars.nix

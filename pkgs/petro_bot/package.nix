@@ -1,4 +1,5 @@
 {
+  lib,
   rustPlatform,
   fetchFromGitHub,
   sqlite,
@@ -19,4 +20,9 @@ rustPlatform.buildRustPackage {
   buildInputs = [
     sqlite
   ];
+
+  meta = {
+    mainProgram = "petro_bot";
+    maintainers = [ lib.maintainers.sempiternal-aurora ];
+  };
 }

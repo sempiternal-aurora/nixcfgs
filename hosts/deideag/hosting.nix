@@ -106,7 +106,9 @@
       wantedBy = [ "multi-user.target" ];
 
       script = ''
-        exec ${pkgs.petro_bot}/bin/petro_bot --token $TOKEN --database $STATE_DIRECTORY/test-db.db3
+        export TOKEN=$(cat $STATE_DIRECTORY/TOKEN)
+
+        exec ${lib.getExe pkgs.petro_bot} --token $TOKEN --database $STATE_DIRECTORY/prod-db.db3
       '';
 
       serviceConfig = {
@@ -118,8 +120,6 @@
         StateDirectory = "petro-bot";
         StateDirectoryMode = "0700";
       };
-
-      environment = vars.petroBotEnv;
     };
 
     environment.systemPackages = [

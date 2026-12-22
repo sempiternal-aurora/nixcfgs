@@ -3,10 +3,10 @@
 
   nixConfig = {
     extra-substituters = [
-      "https://sempiternal-aurora.cachix.org"
+      "https://cache.myria.dev"
     ];
     extra-trusted-public-keys = [
-      "sempiternal-aurora.cachix.org-1:ThZCUEc0tWvZhUKzxTpH+Y3ZZqeDy41iN7OLGt1NgDQ="
+      "cache.myria.dev-1:JBYGsHIrz2i2tyASl6FzSXxQFCZ1xZ1Qvp7QKEniCJY="
     ];
   };
 

@@ -110,7 +110,7 @@ args@{
     networking = {
       enable = true;
       tailscale.enable = true;
-      globalprotect.enable = true;
+      globalprotect.enable = false;
       bluetooth.enable = true;
     };
     printing.enable = true;

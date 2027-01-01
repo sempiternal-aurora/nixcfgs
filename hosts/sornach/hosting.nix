@@ -56,6 +56,10 @@
     services.hydra-builder = {
       enable = true;
       queueRunnerAddr = "http://127.0.0.1:50051";
+      settings = {
+        maxJobs = 2;
+        buildCores = 8;
+      };
     };
 
     networking.wireguard.interfaces.wg0 = {

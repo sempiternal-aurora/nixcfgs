@@ -88,6 +88,7 @@ in
         };
       };
     };
+    mine.rquickshare.enable = lib.mkEnableOption "enable rquickshare module";
     mine.zoom.enable = lib.mkEnableOption "enable zoom module";
     mine.teams.enable = lib.mkEnableOption "enable teams module";
     mine.discord.enable = lib.mkEnableOption "enable discord module";
@@ -110,10 +111,10 @@ in
         pkgs.pwvucontrol
         pkgs.handlr-regex
         pkgs.playerctl
-        pkgs.rquickshare
         pkgs.viu
         pkgs.waypipe
       ]
+      ++ lib.lists.optional config.mine.rquickshare.enable pkgs.rquickshare
       ++ lib.lists.optional config.mine.discord.enable pkgs.discord
       ++ lib.lists.optional config.mine.element.enable pkgs.element-desktop
       ++ lib.lists.optional config.mine.teams.enable (
@@ -544,7 +545,7 @@ in
           };
         };
 
-        rquickshare = {
+        rquickshare = lib.mkIf (cfg.enable && config.mine.rquickshare.enable) {
           Unit = {
             Description = "RQuickShare";
             After = [ "graphical-session.target" ];

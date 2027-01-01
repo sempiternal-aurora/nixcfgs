@@ -64,6 +64,7 @@ in
         opacity = 1;
       };
     };
+    rquickshare.enable = true;
     zoom.enable = isDarwin;
     zathura.enable = true;
     teams.enable = true;

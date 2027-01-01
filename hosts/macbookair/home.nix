@@ -65,6 +65,7 @@ in
         command = lib.mkIf isDarwin "zsh";
       };
     };
+    rquickshare = true;
     zoom.enable = false;
     zathura.enable = true;
     teams.enable = isLinux;

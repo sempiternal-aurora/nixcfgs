@@ -156,6 +156,15 @@
           ];
         };
 
+        macmini = nixpkgs.lib.nixosSystem {
+          system = "aarch64-linux";
+          specialArgs = { inherit inputs; };
+          modules = [
+            ./hosts/macmini/configuration.nix
+            { nixpkgs.overlays = [ self.outputs.overlays.default ]; }
+          ];
+        };
+
         m1mbp13 = nixpkgs.lib.nixosSystem {
           system = "aarch64-linux";
           specialArgs = {

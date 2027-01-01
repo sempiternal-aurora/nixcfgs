@@ -109,7 +109,6 @@ in
         pkgs.vlc
         pkgs.pwvucontrol
         pkgs.handlr-regex
-        pkgs.image-roll
         pkgs.playerctl
         pkgs.rquickshare
         pkgs.viu

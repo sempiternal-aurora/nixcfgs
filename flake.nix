@@ -222,6 +222,7 @@
             macvdmtool
             tuxvdmtool
             kisd
+            asahi-fix27
             ;
         }
       );

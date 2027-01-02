@@ -221,6 +221,7 @@
             apmc
             macvdmtool
             tuxvdmtool
+            kisd
             ;
         }
       );

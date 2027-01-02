@@ -220,6 +220,7 @@
             afp
             apmc
             macvdmtool
+            tuxvdmtool
             ;
         }
       );

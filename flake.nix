@@ -202,7 +202,13 @@
           };
         in
         {
-          inherit (pkgs) petro_bot;
+          inherit (pkgs)
+            petro_bot
+            tuxvdmtool
+            kisd
+            asahi-fix27
+            apmc
+            ;
         }
       );
 
